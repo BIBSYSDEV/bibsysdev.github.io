@@ -1,16 +1,24 @@
 @prefix organization: <https://bibsysdev.github.io/src/organization-ontology.ttl#> .
 @prefix nva: <https://nva.sikt.no/ontology/publication#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-organization:hasPart a rdf:Property ;
+nva:hasPart a rdf:Property ;
   rdfs:label "hasPart" ;
   rdfs:comment "A sub-part of an organization" ;
   rdfs:isDefinedBy organization: ;
-  rdfs:domain organization:Organization ;
-  rdfs:range organization:Organization .
+  rdfs:domain nva:Organization ;
+  rdfs:range nva:Organization .
+
+organization:hasPart a rdf:Property ;
+  rdfs:label "hasPart" ;
+  rdfs:comment "Deprecated. Use nva:hasPart, which is the IRI the organization context has emitted since 2024-11-07" ;
+  rdfs:isDefinedBy organization: ;
+  owl:deprecated true ;
+  owl:equivalentProperty nva:hasPart .
 
 nva:active a rdf:Property ;
   rdfs:label "active" ;
