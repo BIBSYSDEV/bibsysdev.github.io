@@ -21,6 +21,14 @@
     },
     "country": {
       "@id": "https://nva.sikt.no/ontology/publication#country"
+    },
+    "active": {
+      "@id": "https://nva.sikt.no/ontology/publication#active",
+      "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    "replacedBy": {
+      "@id": "https://nva.sikt.no/ontology/publication#replacedBy",
+      "@type": "@id"
     }
   }
 }

@@ -1,4 +1,5 @@
 @prefix organization: <https://bibsysdev.github.io/src/organization-ontology.ttl#> .
+@prefix nva: <https://nva.sikt.no/ontology/publication#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -10,4 +11,18 @@ organization:hasPart a rdf:Property ;
   rdfs:isDefinedBy organization: ;
   rdfs:domain organization:Organization ;
   rdfs:range organization:Organization .
+
+nva:active a rdf:Property ;
+  rdfs:label "active" ;
+  rdfs:comment "False when the organization has been moved or merged. An organization without this property is active" ;
+  rdfs:isDefinedBy organization: ;
+  rdfs:domain nva:Organization ;
+  rdfs:range xsd:boolean .
+
+nva:replacedBy a rdf:Property ;
+  rdfs:label "replacedBy" ;
+  rdfs:comment "The organization that replaced this organization" ;
+  rdfs:isDefinedBy organization: ;
+  rdfs:domain nva:Organization ;
+  rdfs:range nva:Organization .
 
